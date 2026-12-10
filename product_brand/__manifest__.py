@@ -20,7 +20,7 @@
     "license": "AGPL-3",
     "depends": ["sale"],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/product_brand_view.xml",
         "reports/sale_report_view.xml",
         "reports/account_invoice_report_view.xml",
