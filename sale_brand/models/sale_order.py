@@ -8,7 +8,7 @@ class SaleOrder(models.Model):
     _name = "sale.order"
     _inherit = ["sale.order", "res.brand.mixin"]
 
-    brand_id = fields.Many2one()
+    # ponytail: brand_id comes from res.brand.mixin; empty Many2one() breaks Odoo 20 merge.
 
     def _prepare_invoice(self):
         invoice_vals = {}
