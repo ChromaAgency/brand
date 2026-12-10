@@ -31,13 +31,10 @@ class ResPartnerAccountBrand(models.Model):
         required=True,
     )
 
-    _sql_constraints = [
-        (
-            "unique_account_by_partner",
-            "unique(partner_id, account_id, brand_id, account_type)",
-            "Partner has already an account set for this brand!",
-        )
-    ]
+    _unique_account_by_partner = models.Constraint(
+        "UNIQUE(partner_id, account_id, brand_id, account_type)",
+        "Partner has already an account set for this brand!",
+    )
 
     @api.constrains("account_id", "account_type")
     def _check_account_type(self):
